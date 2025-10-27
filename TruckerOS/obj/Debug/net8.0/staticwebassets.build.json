@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "T0KnLrwlFN6AmIC6dCIbbpZnvBf7K9swrtEiNOAunZA=",
+  "Source": "TruckerOS",
+  "BasePath": "_content/TruckerOS",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
