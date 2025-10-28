@@ -6,30 +6,25 @@ export interface OrdemServico {
   titulo: string;
   descricaoAbertura?: string;
   dataAbertura?: string;
-  dataFechamento?: string | null;
-  descricaoFechamento?: string | null;
-  status?: string; // "Aberta" | "Fechada"
+  dataFechamento?: string;
+  descricaoFechamento?: string;
+  status: string;
 }
 
 const OrdemServicoService = {
-  historico: async (veiculoId?: number, status?: string) => {
-    const params: any = {};
-    if (veiculoId) params.veiculoId = veiculoId;
-    if (status) params.status = status;
-    const r = await api.get<OrdemServico[]>("/os/historico", { params });
-    return r.data;
+  historico: async (veiculoId?: number, status?: string): Promise<OrdemServico[]> => {
+    const res = await api.get("/os/historico", {
+      params: { veiculoId, status },
+    });
+    return res.data;
   },
-  abrir: async (os: { veiculoId: number; titulo: string; descricaoAbertura?: string }) => {
-    const r = await api.post("/os/abrir", os);
-    return r.data; // { id: number }
+
+  abrir: async (os: Omit<OrdemServico, "id" | "status">): Promise<void> => {
+    await api.post("/os/abrir", os);
   },
-  fechar: async (id: number, descricaoFechamento?: string) => {
-    const r = await api.post(`/os/${id}/fechar`, { descricaoFechamento });
-    return r.data;
-  },
-  abertasPorPlaca: async (placa: string) => {
-    const r = await api.get<OrdemServico[]>(`/os/abertas/${encodeURIComponent(placa)}`);
-    return r.data;
+
+  fechar: async (id: number, descricaoFechamento?: string): Promise<void> => {
+    await api.post(`/os/${id}/fechar`, { descricaoFechamento });
   },
 };
 

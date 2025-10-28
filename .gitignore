@@ -1,0 +1,24 @@
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependências
+node_modules/
+packages/
+
+# Build
+dist/
+build/
+out/
+
+# Configs locais
+.env
+.env.local
+.vscode/
+.idea/
+
+# Compilados .NET
+bin/
+obj/
